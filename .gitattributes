@@ -1,0 +1,6 @@
+# Preserve original file bytes for experiment manifest checks on every platform.
+*.py -text
+*.csv -text
+*.json -text
+*.md text eol=lf
+requirements*.txt text eol=lf

@@ -1,0 +1,15 @@
+/EURUSD_H4_25Oct17.csv
+/EURUSD_D1_25Oct17.csv
+/results/
+/Arima/result/
+/results_jurnal_*/
+/local_check/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.h5
+*.keras
+*.ckpt
+*.log
