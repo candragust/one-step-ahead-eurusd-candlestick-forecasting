@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from collections import defaultdict
 from datetime import datetime
 from itertools import combinations
@@ -14,11 +13,10 @@ from statistics import mean, median, stdev
 from tempfile import TemporaryDirectory
 
 import build_baselines_v1 as baseline
+import dm_statistics
 import evaluate_baselines_v1 as evaluation
 import run_ablation_v1 as training
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from dm_test.build_paper_evidence_audit import dm_result, holm_adjust, newey_west_long_run_variance
+from dm_statistics import dm_result, holm_adjust, newey_west_long_run_variance
 
 
 ROOT = training.ROOT
@@ -388,7 +386,7 @@ def main():
     args = parser.parse_args()
     manifest = evaluation.verified_inputs()
     paths = [baseline.OUTPUT / "manifest.json", Path(__file__).resolve(), Path(evaluation.__file__).resolve(),
-             ROOT / "scripts" / "dm_test" / "build_paper_evidence_audit.py"]
+             Path(dm_statistics.__file__).resolve()]
     fingerprints = {p.relative_to(ROOT).as_posix(): evaluation.sha(p) for p in paths}
     frames, previous_closes, gaps = get_context(manifest, fingerprints)
     predictions = load_baseline(frames)

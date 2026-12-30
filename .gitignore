@@ -1,5 +1,7 @@
 /EURUSD_H4_25Oct17.csv
 /EURUSD_D1_25Oct17.csv
+/EURUSD_*_reexport_*.csv
+/EURUSD_reexport_*_metadata.txt
 /results/
 /Arima/result/
 /results_jurnal_*/
