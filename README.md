@@ -9,7 +9,7 @@ Companion code, study protocol, and aggregate results for the five-seed experime
 | `EURUSD_H4_25Oct17.csv` | H4 | 12,128 | `4e78c2d33cf3c22da92e5186b4f8c5ac47cd71b99a453791ea23d1c39b3d8fa5` |
 | `EURUSD_D1_25Oct17.csv` | D1 | 2,023 | `e7ce2e8c9b00435b6323929e1e2d3c4de85b562fafc5524281b5317192677026` |
 
-The authors exported the historical EUR/USD candles from an FBS account through MetaTrader 5. Both original files are tab-separated despite their `.csv` suffix. The header is `datetime`, `Open`, `High`, `Low`, `Close`. Recorded timestamps run from 2018-01-02 through 2025-10-16. Quote side and server time zone were not independently verified. The original exports, price-bearing splits, and archived per-candle records are not distributed in this repository because public redistribution permission has not been verified. The file hashes above identify the exact study inputs. For access, contact the corresponding author; any sharing is subject to the data provider's terms.
+The historical EUR/USD candles were obtained from FBS via MetaTrader 5. Both original files are tab-separated despite their `.csv` suffix. The header is `datetime`, `Open`, `High`, `Low`, `Close`. Recorded timestamps run from 2018-01-02 through 2025-10-16. Quote side and server time zone were not independently verified. The file hashes above identify the study inputs. This repository provides the analysis code, fold schedules, and aggregate results. Questions about access to the underlying data and archived inputs may be directed to the corresponding author.
 
 ## Reproduction
 
@@ -22,7 +22,7 @@ python -B split_fold_data_tvt_v02.py --profile h4
 python -B split_fold_data_tvt_v02.py --profile d1
 ```
 
-The unit tests can run from a fresh clone without price data. The other commands require the original local inputs: the generated splits, the two `results/dm_test/<timeframe>/dm_input_<timeframe>_fold19_21.csv` alignment tables, and the six archived ARIMA files `Arima/result/tvt_v02/<timeframe>_evaluation_last3/fold{19,20,21}_preds.csv`. The public package alone does not reproduce the exact numerical results without authorized access to these inputs. Run from the repository root:
+The unit tests can run from a fresh clone without price data. Exact recomputation requires the study inputs in addition to the public repository: the generated splits, the two `results/dm_test/<timeframe>/dm_input_<timeframe>_fold19_21.csv` alignment tables, and the six archived ARIMA files `Arima/result/tvt_v02/<timeframe>_evaluation_last3/fold{19,20,21}_preds.csv`. Run from the repository root:
 
 ```powershell
 python -B -m unittest discover -s scripts/jurnal
@@ -57,4 +57,4 @@ Both analyses use paired targets, fold-aware HAC variance, the HLN adjustment, a
 python -B scripts/jurnal/dm_seed_averaged_forecasts.py --forecasts results_jurnal_revisi_v4/final/prediksi_skenario_open.csv --manifest results_jurnal_revisi_v4/final/manifest.json --output-dir local_check/seed_averaged_v10
 ```
 
-The same command generates the supplementary ensemble MAE and the MSE-versus-benchmark tests. Those extra tests use separate Holm families and do not change any main comparison. See [the DM-HLN supplement guide](README_DM_HLN_UPDATE.md) for file contents and interpretation. Only aggregate statistics are published; the per-candle archive needed to rerun the command remains nonpublic.
+The same command generates the supplementary ensemble MAE and the MSE-versus-benchmark tests. Those extra tests use separate Holm families and do not change any main comparison. See [the DM-HLN supplement guide](README_DM_HLN_UPDATE.md) for file contents and interpretation. The repository includes aggregate statistics; rerunning the command requires the study's per-candle archive.
